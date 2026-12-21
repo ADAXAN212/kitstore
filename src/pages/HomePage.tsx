@@ -72,16 +72,16 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
               className="w-full rounded-xl border border-emerald-500/60 bg-slate-900 py-2 pl-3.5 pr-9 text-sm text-white placeholder-slate-400 outline-none focus:border-emerald-400"
             />
 
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch('')}
-                aria-label="Очистить поиск"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
+{search && (
+  <button
+    type="button"
+    onClick={() => setSearch('')}
+    aria-label="Очистить поиск"
+    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-white"
+  >
+    <X className="h-4 w-4" />
+  </button>
+)}
           </div>
         </div>
 
