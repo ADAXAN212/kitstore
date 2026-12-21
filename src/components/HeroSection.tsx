@@ -1,40 +1,19 @@
-import heroImg from '../assets/hero.png';
-
-interface HeroSectionProps {
-  onScrollToCatalog: () => void;
-}
-
-export default function HeroSection({ onScrollToCatalog }: HeroSectionProps) {
+export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white border-b border-slate-800">
-      <div className="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-8 items-center">
-        <div>
-          <p className="text-emerald-400 text-xs font-semibold uppercase tracking-widest mb-3">
-            Сезон 2025/26
-          </p>
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Футбольные формы топ-клубов
-          </h1>
-          <p className="text-slate-300 mb-6 leading-relaxed">
-            Домашние, гостевые и ретро-комплекты с быстрым выбором размера и оформлением заказа.
-          </p>
-          <button
-            type="button"
-            onClick={onScrollToCatalog}
-            className="px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400 transition"
-          >
-            Перейти в каталог
-          </button>
+    <section className="relative overflow-hidden py-12">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-2">
+        <div className="space-y-5">
+          <p className="text-xs font-semibold uppercase tracking-widest text-emerald-400">СЕЗОН 2025/26</p>
+          <h1 className="text-4xl font-extrabold leading-tight text-white md:text-6xl">Футбольные формы топ-клубов</h1>
+          <p className="max-w-xl text-base text-slate-300">Домашние, гостевые и ретро-комплекты с быстрым выбором размера и оформлением заказа.</p>
+          <a href="#catalog" className="inline-flex rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-emerald-400">Перейти в каталог</a>
         </div>
-
-        <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
-          <img
-            src={heroImg}
-            alt="Футбольная форма"
-            className="w-full h-80 object-cover"
-          />
+        <div className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl">
+          <img src="/images/football-hero.svg" alt="Футбольные формы топ-клубов" className="aspect-[3/2] h-full w-full object-cover" />
         </div>
       </div>
     </section>
   );
 }
+
+export default HeroSection;
