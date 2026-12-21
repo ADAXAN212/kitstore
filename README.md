@@ -1,32 +1,16 @@
-# React + TypeScript + Vite
+# Football Kit Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Интернет-магазин футбольных форм на React 19, TypeScript, Vite и Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## Основные возможности
+- Каталог форм с фильтрацией по категориям (`Home`, `Away`, `Third`, `Retro`) и поиском по клубу или сезону
+- Страница товара `/product/:id` с выбором размера и добавлением в корзину
+- Корзина с сохранением состояния в `localStorage`
+- Авторизация с валидацией e-mail, проверкой длины пароля и выводом сообщения об ошибке
+- Защищённый личный кабинет `/dashboard` с сохранением сессии через `localStorage` и `useEffect`
+- Страница `404` для несуществующих маршрутов и адаптивное мобильное меню
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Запуск проекта
+```bash
+npm install
+npm run dev
