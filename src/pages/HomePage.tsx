@@ -24,10 +24,10 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
         item.category?.toLowerCase() === selectedCategory.toLowerCase();
 
       const matchesSearch =
-        !query ||
-        item.name?.toLowerCase().includes(query) ||
-        item.club?.toLowerCase().includes(query) ||
-        item.season?.toLowerCase().includes(query);
+  !query ||
+  item.name?.toLowerCase().includes(query) ||
+  item.team?.toLowerCase().includes(query) ||
+  item.season?.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });
@@ -35,7 +35,7 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
 
   return (
     <main className="w-full max-w-full overflow-x-clip">
-      <HeroSection />
+      <HeroSection onScrollToCatalog={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}/>
 
       <section
         id="catalog"
