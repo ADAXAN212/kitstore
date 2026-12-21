@@ -1,76 +1,118 @@
-import { useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { X } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
 import type { Product } from '../types';
+
 interface HomePageProps {
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const categories: Array<'All' | Product['category']> = ['All', 'Home', 'Away', 'Third', 'Retro'];
+const CATEGORIES = ['Все', 'Home', 'Away', 'Third', 'Retro'] as const;
 
 export default function HomePage({ onAddToCart }: HomePageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<'All' | Product['category']>('All');
-  const [query, setQuery] = useState('');
-  const catalogRef = useRef<HTMLElement | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>('Все');
+  const [search, setSearch] = useState('');
 
-  const filtered = products.filter((item) => {
-    const matchesCategory = selectedCategory === 'All' || item.category === selectedCategory;
-    const q = query.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      item.name.toLowerCase().includes(q) ||
-      item.team.toLowerCase().includes(q) ||
-      item.season.toLowerCase().includes(q);
-    return matchesCategory && matchesQuery;
-  });
+  const filteredProducts = useMemo(() => {
+    const query = search.trim().toLowerCase();
 
-  const scrollToCatalog = () => {
-    catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+    return products.filter((item) => {
+      const matchesCategory =
+        selectedCategory === 'Все' ||
+        item.category?.toLowerCase() === selectedCategory.toLowerCase();
+
+      const matchesSearch =
+        !query ||
+        item.name?.toLowerCase().includes(query) ||
+        item.club?.toLowerCase().includes(query) ||
+        item.season?.toLowerCase().includes(query);
+
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, search]);
 
   return (
-    <div>
-      <HeroSection onScrollToCatalog={scrollToCatalog} />
+    <main className="w-full max-w-full overflow-x-clip">
+      <HeroSection />
 
-      <section ref={catalogRef} className="max-w-6xl mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
-                  selectedCategory === cat
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
-                }`}
-              >
-                {cat === 'All' ? 'Все' : cat}
-              </button>
-            ))}
+      <section
+        id="catalog"
+        className="mx-auto max-w-6xl px-3 py-10 sm:px-4 sm:py-14"
+      >
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex max-w-full items-center gap-2 overflow-x-auto pb-1">
+            {CATEGORIES.map((category) => {
+              const isActive = selectedCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-emerald-500 text-slate-950'
+                      : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
 
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Поиск по клубу или сезону..."
-            className="w-full md:w-72 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-emerald-500"
-          />
+          <div className="relative w-full sm:w-64">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Поиск по клубу или сезону..."
+              className="w-full rounded-xl border border-emerald-500/60 bg-slate-900 py-2 pl-3.5 pr-9 text-sm text-white placeholder-slate-400 outline-none focus:border-emerald-400"
+            />
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="Очистить поиск"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
 
-        {filtered.length === 0 ? (
-          <p className="text-slate-400 text-center py-12">По вашему запросу формы не найдены.</p>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((product) => (
-              <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAddToCart={onAddToCart}
+              />
             ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 py-14 text-center">
+            <p className="text-base font-medium text-slate-300">
+              Ничего не найдено
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setSelectedCategory('Все');
+              }}
+              className="mt-3 rounded-lg bg-emerald-500 px-4 py-1.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+            >
+              Сбросить фильтры
+            </button>
           </div>
         )}
       </section>
-    </div>
+    </main>
   );
 }
