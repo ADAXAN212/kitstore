@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import ProductCard from '../components/ProductCard';
@@ -9,10 +9,10 @@ interface HomePageProps {
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const CATEGORIES = ['Все', 'Home', 'Away', 'Third', 'Retro'] as const;
+const CATEGORIES = ['Р’СЃРµ', 'Home', 'Away', 'Third', 'Retro'] as const;
 
 export default function HomePage({ onAddToCart }: HomePageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Все');
+  const [selectedCategory, setSelectedCategory] = useState<string>('Р’СЃРµ');
   const [search, setSearch] = useState('');
 
   const filteredProducts = useMemo(() => {
@@ -20,7 +20,7 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
 
     return products.filter((item) => {
       const matchesCategory =
-        selectedCategory === 'Все' ||
+        selectedCategory === 'Р’СЃРµ' ||
         item.category?.toLowerCase() === selectedCategory.toLowerCase();
 
       const matchesSearch =
@@ -68,7 +68,7 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Поиск по клубу или сезону..."
+              placeholder="РџРѕРёСЃРє РїРѕ РєР»СѓР±Сѓ РёР»Рё СЃРµР·РѕРЅСѓ..."
               className="w-full rounded-xl border border-emerald-500/60 bg-slate-900 py-2 pl-3.5 pr-9 text-sm text-white placeholder-slate-400 outline-none focus:border-emerald-400"
             />
 
@@ -76,7 +76,7 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
   <button
     type="button"
     onClick={() => setSearch('')}
-    aria-label="Очистить поиск"
+    aria-label="РћС‡РёСЃС‚РёС‚СЊ РїРѕРёСЃРє"
     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-white"
   >
     <X className="h-4 w-4" />
@@ -98,17 +98,17 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
         ) : (
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 py-14 text-center">
             <p className="text-base font-medium text-slate-300">
-              Ничего не найдено
+              РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ
             </p>
             <button
               type="button"
               onClick={() => {
                 setSearch('');
-                setSelectedCategory('Все');
+                setSelectedCategory('Р’СЃРµ');
               }}
               className="mt-3 rounded-lg bg-emerald-500 px-4 py-1.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
             >
-              Сбросить фильтры
+              РЎР±СЂРѕСЃРёС‚СЊ С„РёР»СЊС‚СЂС‹
             </button>
           </div>
         )}
