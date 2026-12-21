@@ -65,7 +65,7 @@ export default function HomePage({ onAddToCart }: HomePageProps) {
 
           <div className="relative w-full sm:w-64">
             <input
-              type="search"
+              type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Поиск по клубу или сезону..."
