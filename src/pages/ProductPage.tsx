@@ -1,102 +1,57 @@
-﻿import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { products } from '../data/products';
+﻿import { Link } from 'react-router-dom';
 import type { Product } from '../types';
 
-interface ProductPageProps {
+interface ProductCardProps {
+  product: Product;
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const SIZES = ['S', 'M', 'L', 'XL'];
-
-export default function ProductPage({ onAddToCart }: ProductPageProps) {
-  const { id } = useParams();
-  const [selectedSize, setSelectedSize] = useState('L');
-  const [added, setAdded] = useState(false);
-
-  const product = products.find((item) => String(item.id) === id);
-
-  if (!product) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center text-slate-300">
-        <p className="text-lg font-semibold mb-4">Товар не найден</p>
-        <Link to="/" className="text-emerald-400 hover:underline">
-          ← Вернуться в каталог
-        </Link>
-      </div>
-    );
-  }
-
-  const handleAdd = () => {
-    onAddToCart(product, selectedSize);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
-  };
+export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const defaultSize = product.sizes?.[0] ?? 'M';
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10 text-white">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/90 shadow-lg transition-all hover:-translate-y-1 hover:border-emerald-500/60">
       <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors mb-8"
+        to={`/product/${product.id}`}
+        className="relative block h-80 sm:h-96 w-full overflow-hidden bg-slate-950"
       >
-        ← Назад в каталог
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
       </Link>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div className="w-full overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-full h-[520px] sm:h-[600px] object-cover hover:scale-105 transition-transform duration-500"
-          />
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+        <div>
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+            <span>{product.team}</span>
+            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-slate-300">
+              {product.category}
+            </span>
+          </div>
+          <Link to={`/product/${product.id}`}>
+            <h2 className="mt-2 text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">
+              {product.name}
+            </h2>
+          </Link>
+          <p className="mt-1 text-sm text-slate-400">{product.season}</p>
         </div>
 
-        <div className="flex flex-col justify-center space-y-6">
-          <div>
-            <p className="text-sm font-medium text-emerald-400 uppercase tracking-wider">
-              {product.team} • {product.season}
-            </p>
-            <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
-              {product.name}
-            </h1>
-            <p className="mt-4 text-3xl font-bold text-emerald-400">
-              {product.price} сом
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <p className="text-sm font-medium text-slate-300">Выберите размер</p>
-            <div className="flex flex-wrap gap-3">
-              {SIZES.map((size) => (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() => setSelectedSize(size)}
-                  className={`px-5 py-2.5 rounded-xl font-semibold text-sm border transition-all ${
-                    selectedSize === size
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-500'
-                      : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-emerald-400'
-                  }`}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-          </div>
-
+        <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <span className="text-2xl font-extrabold text-emerald-400">
+            ${product.price}
+          </span>
           <button
             type="button"
-            onClick={handleAdd}
-            className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base transition-colors"
+            onClick={() => onAddToCart(product, defaultSize)}
+            className="rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
           >
-            {added ? '✓ Добавлено в корзину' : 'Добавить в корзину'}
+            В корзину ({defaultSize})
           </button>
-
-          <p className="text-sm text-slate-400 leading-relaxed">
-            Категория: <span className="text-slate-200">{product.category}</span>
-          </p>
         </div>
       </div>
-    </main>
+    </article>
   );
 }
